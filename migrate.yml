@@ -20,5 +20,6 @@ jobs:
 
       - run: python migrate_gha.py
         env:
+          TOKEN: ${{ secrets.SHEET_TOKEN }}
           SHEET_TOKEN: ${{ secrets.SHEET_TOKEN }}
           SERVICE_ACCOUNT_JSON: ${{ secrets.SERVICE_ACCOUNT_JSON }}
