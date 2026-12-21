@@ -14,8 +14,9 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install gspread google-auth requests
-      - run: python migrate_gha.py
-                env:
+        - run: python migrate_gha.py
+        env:
           SHEET_TOKEN: ${{ secrets.SHEET_TOKEN }}
           SERVICE_ACCOUNT_JSON: ${{ secrets.SERVICE_ACCOUNT_JSON }}
+
 
