@@ -11,7 +11,7 @@ import gspread
 import requests
 from google.oauth2.service_account import Credentials
 
-TOKEN = os.getenv("SHEET_TOKEN")
+TOKEN = os.getenv("SHEET_TOKEN") or os.getenv("TOKEN")
 SERVICE_ACCOUNT_JSON = os.getenv("SERVICE_ACCOUNT_JSON")
 
 SPREADSHEET_ID = "1IcDBKZgGvXG_2E_Lkw1X0hsLINcYtY5dqx3lIvVtRgE"
