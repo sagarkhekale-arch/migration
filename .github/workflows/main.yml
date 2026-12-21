@@ -8,13 +8,22 @@ on:
 jobs:
   migrate:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
       - run: pip install gspread google-auth requests
-      - run: python migrate_gha.py
+
+      - name: Run Migration V2
         env:
           TOKEN: ${{ secrets.SHEET_TOKEN }}
+          SHEET_TOKEN: ${{ secrets.SHEET_TOKEN }}
           SERVICE_ACCOUNT_JSON: ${{ secrets.SERVICE_ACCOUNT_JSON }}
+        run: |
+          echo "Running updated workflow V2"
+          python -c "import os; print('SHEET_TOKEN available:', bool(os.getenv('SHEET_TOKEN')))"
+          python migrate_gha.py
